@@ -336,7 +336,7 @@ debug_policy.act(env.reset())
 
 - Do you know why? Check the act function and try to see why it does not work.
 
-Advice 💡: Something is wrong in this implementation. Remember that for the act function **we want to sample an action from the probability distribution over actions**.
+What type does `np.argmax(m)` return? What type does `m.log_prob` expect?
 
 
 ### (Real) Solution
@@ -363,9 +363,9 @@ class Policy(nn.Module):
 
 By using CartPole, it was easier to debug since **we know that the bug comes from our integration and not from our simple environment**.
 
-- Since **we want to sample an action from the probability distribution over actions**, we can't use `action = np.argmax(m)` since it will always output the action that has the highest probability.
+- `m` is a PyTorch distribution. Calling `np.argmax(m)` returns a NumPy integer here, so `m.log_prob(action)` raises a type error. Using `probs.argmax(dim=-1)` would give a tensor, but it would always pick a most likely action.
 
-- We need to replace this with `action = m.sample()` which will sample an action from the probability distribution P(.|s)
+- REINFORCE samples from the policy. Use `action = m.sample()` to draw an action according to its probability and pass that tensor to `m.log_prob(action)`. Use `action.item()` for the environment.
 
 ### Let's build the Reinforce Training Algorithm
 This is the Reinforce algorithm pseudocode:
