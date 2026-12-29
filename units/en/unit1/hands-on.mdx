@@ -142,26 +142,26 @@ The first step is to install the dependencies, we’ll install multiple ones.
 - `stable-baselines3[extra]`: The deep reinforcement learning library.
 - `huggingface_sb3`: Additional code for Stable-baselines3 to load and upload models from the Hugging Face 🤗 Hub.
 
-To make things easier, we created a script to install all these dependencies.
+Run the following cells in Colab. The `!` prefix tells the notebook to run a shell command.
 
-```bash
-apt install swig cmake
+```python
+!apt install swig cmake
 ```
 
-```bash
-pip install -r https://raw.githubusercontent.com/huggingface/deep-rl-class/main/notebooks/unit1/requirements-unit1.txt
+```python
+!pip install -r https://raw.githubusercontent.com/huggingface/deep-rl-class/main/notebooks/unit1/requirements-unit1.txt
 ```
 
 During the notebook, we'll need to generate a replay video. To do so, with colab, **we need to have a virtual screen to be able to render the environment** (and thus record the frames). 
 
 Hence the following cell will install virtual screen libraries and create and run a virtual screen 🖥
 
-```bash
-sudo apt-get update
-apt install python3-opengl
-apt install ffmpeg
-apt install xvfb
-pip3 install pyvirtualdisplay
+```python
+!sudo apt-get update
+!sudo apt-get install -y python3-opengl
+!apt install ffmpeg
+!apt install xvfb
+!pip3 install pyvirtualdisplay
 ```
 
 To make sure the new installed libraries are used, **sometimes it's required to restart the notebook runtime**. The next cell will force the **runtime to crash, so you'll need to connect again and run the code starting from here**. Thanks to this trick, **we will be able to run our virtual screen.**
